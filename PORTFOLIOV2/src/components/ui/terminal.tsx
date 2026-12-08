@@ -78,6 +78,7 @@ export const AnimatedSpan = ({
   const sequence = useSequence()
   const itemIndex = useItemIndex()
   const [hasStarted, setHasStarted] = useState(false)
+
   useEffect(() => {
     if (!sequence || itemIndex === null) return
     if (!sequence.sequenceStarted) return
@@ -95,7 +96,10 @@ export const AnimatedSpan = ({
       initial={{ opacity: 0, y: -5 }}
       animate={shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: -5 }}
       transition={{ duration: 0.3, delay: sequence ? 0 : delay / 1000 }}
-      className={cn("grid text-sm font-normal tracking-tight", className)}
+      className={cn(
+        "grid text-sm font-normal tracking-tight whitespace-pre-wrap break-words", 
+        className
+      )}
       onAnimationComplete={() => {
         if (!sequence) return
         if (itemIndex === null) return
@@ -216,7 +220,10 @@ export const TypingAnimation = ({
   return (
     <MotionComponent
       ref={elementRef}
-      className={cn("text-sm font-normal tracking-tight", className)}
+      className={cn(
+        "text-sm font-normal tracking-tight whitespace-pre-wrap break-words", 
+        className
+      )}
       {...props}
     >
       {displayedText}
@@ -229,6 +236,10 @@ interface TerminalProps {
   className?: string
   sequence?: boolean
   startOnView?: boolean
+  /** Classe de hauteur du conteneur (ex: "h-auto", "max-h-96", "h-[300px]"). Défaut : "h-auto" */
+  height?: string
+  /** Classe appliquée au bloc <pre> (padding, taille de police, etc.) */
+  contentClassName?: string
 }
 
 export const Terminal = ({
@@ -236,6 +247,8 @@ export const Terminal = ({
   className,
   sequence = true,
   startOnView = true,
+  height = "h-auto",
+  contentClassName,
 }: TerminalProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const isInView = useInView(containerRef as React.RefObject<Element>, {
@@ -268,25 +281,32 @@ export const Terminal = ({
   }, [children, sequence])
 
   const content = (
-  <div
-    ref={containerRef}
-    className={cn(
-      "border-border bg-background z-0 flex h-[500px] w-full flex-col overflow-hidden rounded-xl border",
-      className
-    )}
-  >
-    <div className="border-border flex shrink-0 flex-col gap-y-2 border-b p-4">
-      <div className="flex flex-row gap-x-2">
-        <div className="h-2 w-2 rounded-full bg-red-500"></div>
-        <div className="h-2 w-2 rounded-full bg-yellow-500"></div>
-        <div className="h-2 w-2 rounded-full bg-green-500"></div>
+    <div
+      ref={containerRef}
+      className={cn(
+        "border-border bg-background z-0 flex w-full flex-col overflow-hidden rounded-xl border shadow-sm",
+        height,
+        className
+      )}
+    >
+      <div className="border-border flex shrink-0 flex-col gap-y-2 border-b bg-muted/30 p-4">
+        <div className="flex flex-row gap-x-2">
+          <div className="h-2.5 w-2.5 rounded-full bg-red-500" />
+          <div className="h-2.5 w-2.5 rounded-full bg-yellow-500" />
+          <div className="h-2.5 w-2.5 rounded-full bg-green-500" />
+        </div>
       </div>
+      <pre
+        className={cn(
+          "overflow-y-auto overflow-x-hidden p-5 text-sm font-mono whitespace-pre-wrap break-words",
+          "max-h-[inherit]",
+          contentClassName
+        )}
+      >
+        <code className="grid gap-y-2">{wrappedChildren}</code>
+      </pre>
     </div>
-    <pre className="flex-1 min-h-0 overflow-y-auto p-4">
-      <code className="grid gap-y-1">{wrappedChildren}</code>
-    </pre>
-  </div>
-)
+  )
 
   if (!sequence) return content
 

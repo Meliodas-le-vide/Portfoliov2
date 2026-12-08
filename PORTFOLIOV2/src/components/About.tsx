@@ -10,7 +10,7 @@ const aboutInfos = [
       "Je transforme des idées en interfaces modernes, responsives et intuitives avec React, VueJS, TypeScript et Tailwind CSS.",
     icon: <Code2 className="h-7 w-7 text-sky-500" />,
     accentColor: "border-sky-500",
-    badges: ["React", "Vue.js", "TypeScript", "Tailwind"],
+    badges: ["React", "Vue.js", "TypeScript", "Tailwind"," Next.js",],
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const aboutInfos = [
       "Je conçois des APIs REST et la logique serveur avec Node.js, PHP, Laravel, Express et NestJS, en travaillant avec PostgreSQL, MySQL et MongoDB.",
     icon: <Server className="h-7 w-7 text-emerald-500" />,
     accentColor: "border-emerald-500",
-    badges: ["Node.js", "Laravel", "NestJS", "PostgreSQL"],
+    badges: ["Node.js", "Laravel", "NestJS", "PostgreSQL", "MySQL", "MongoDB", "Express"],
   },
   {
     id: 3,
